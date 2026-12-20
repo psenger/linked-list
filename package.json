@@ -5,23 +5,22 @@
   "main": "dist/index.js",
   "source": "src/com/cngr/linkedlist/index.js",
   "scripts": {
-    "ci": "npm install --verbose && jest --ci --coverage && codecov",
+    "ci": "npm ci && npm run test:lint && npm test -- --ci && npm run build",
     "test": "jest --coverage --verbose src",
     "test:cover": "jest src --coverage",
-    "test:lint": "standard --env jest \"src/com/cngr/linkedlist/*.js\"",
+    "test:lint": "eslint \"src/com/cngr/linkedlist/*.js\"",
     "test:updatesnapshot": "jest --updateSnapshot src",
     "build": "rollup --config && npm run docs",
     "prebuild": "npm run clean",
     "clean": "rimraf coverage dist",
     "docs": "node build-readme.js",
-    "precommit": "npm test:lint && npm test",
-    "preversion": "npm test",
-    "version": "npm run build && git add -A dist && auto-changelog -p && git add CHANGELOG.md",
-    "postversion": "git push && git push --tags && rm -rf build/temp"
+    "precommit": "npm run test:lint && npm test",
+    "preversion": "npm run test:lint && npm test",
+    "version": "npm run build && git add -A dist README.md && auto-changelog -p && git add CHANGELOG.md",
+    "postversion": "git push && git push --tags"
   },
-  "engineStrict": true,
   "engines": {
-    "node": ">=15"
+    "node": ">=22.0.0"
   },
   "directories": {
     "example": "example"
@@ -50,17 +49,20 @@
   },
   "homepage": "https://github.com/psenger/linked-list#readme",
   "devDependencies": {
-    "@rollup/plugin-commonjs": "^19.0.1",
-    "@types/jest": "^26.0.24",
-    "auto-changelog": "^2.3.0",
-    "documentation": "^13.2.5",
-    "eslint": "^7.31.0",
-    "jest": "^27.0.6",
-    "rimraf": "^3.0.2",
-    "rollup": "^2.53.3",
-    "standard": "^16.0.3"
+    "@psenger/markdown-fences": "^1.2.0",
+    "@rollup/plugin-commonjs": "^29.1.2",
+    "@types/jest": "^30.0.0",
+    "auto-changelog": "^2.7.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.0.0",
+    "jest": "^30.5.2",
+    "neostandard": "^0.14.2",
+    "rimraf": "^6.1.5",
+    "rollup": "^5.1.0"
   },
-  "dependencies": {
-    "@psenger/markdown-fences": "^1.0.1"
+  "overrides": {
+    "glob": "^15.0.9",
+    "minimatch": "^11.0.19",
+    "toml": "^5.0.1"
   }
 }

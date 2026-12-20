@@ -5,13 +5,15 @@ const not = (fn) => (...args) => !fn(...args)
 const isSet = not(isNill)
 
 /**
- * Linked List - Constructed with either a Data Object ( which will be wrapped with a Node ) or a
+ * Linked List - Constructed with either a data value (which will be wrapped in a Node) or a
  * Node with data in it already. Alternatively, you can construct the Linked List with no
  * parameters.
- * @constructor
- * @param {Node|Object|undefined|null} [data=null] - Node, an Object as the data, undefined or null.
  */
 class LinkedList {
+  /**
+   * Create a LinkedList.
+   * @param {Node|*|undefined|null} [data=null] - A Node, any data value, undefined, or null.
+   */
   constructor (data) {
     this._head = null
     this._tail = null
@@ -36,11 +38,11 @@ class LinkedList {
   }
 
   /**
-   * Determine the length of the linked List. The Linked List can be altered by means outside
-   * the control of the LinkedList Object, thereby bypassing the any functions on this object.
-   * Therefore, the length is calculated by iterating over every value in the list. Which can be
+   * Determine the length of the linked list. The linked list can be altered by means outside
+   * the control of the LinkedList object, thereby bypassing any functions on this object.
+   * Therefore, the length is calculated by iterating over every value in the list, which can be
    * expensive to execute if the list is large.
-   * @return {number} the length
+   * @return {number} The length of the linked list.
    */
   get length () {
     let count = 0
@@ -89,11 +91,11 @@ class LinkedList {
   }
 
   /**
-   * Set the tail, to either a new value, which will be encapsulated as a new Node, or a pass a
+   * Set the tail to either a new value, which will be encapsulated as a new Node, or by passing a
    * Node. Either way, the Node's next and previous values will be modified and the value or
-   * node that is passed becomes the new tail. Consequently, passing either null or undefined,
+   * node that is passed becomes the new tail. Consequently, passing either null or undefined
    * will result in clearing the entire linked list.
-   * @param {Object|Node|null|undefined} newTail - the new tail, supporting either a Node, or data.
+   * @param {*|Node|null|undefined} newTail - The new tail, supporting either a Node or data.
    */
   setTail (newTail) {
     if (isSet(newTail) && newTail instanceof Node) {
@@ -117,34 +119,35 @@ class LinkedList {
   }
 
   /**
-   * get the Tail of this Linked List
-   * @return {null|Node} - The tail, or null.
+   * Get the tail of this Linked List.
+   * @return {null|Node} The tail, or null.
    */
   getTail () {
     return this._tail
   }
 
   /**
-   * Prepend a new Node or Data to the head. Warning, passing null will clear the Linked List.
-   * @param {Object|Node|null|undefined} data - passing either a Node or data, null will reset
+   * Prepend a new Node or data to the head. Warning: passing null will clear the Linked List.
+   * @param {*|Node|null|undefined} data - Passing either a Node or data; null will reset
    * the Linked List.
    * @return {LinkedList} A reference to this object allowing chaining.
    * @example
-   * const ll = new LinkedList();
-   * const nn = new Node();
+   * const { LinkedList, Node } = require('@psenger/linked-list')
+   * const ll = new LinkedList()
+   * const nn = new Node()
    * nn.setData('C')
-   * ll.prepend('A').prepend(new Node({data:'B'})).prepend(nn)
-   * for ( let node of ll.forward ) {
-   *   console.log(node.getData());
+   * ll.prepend('A').prepend(new Node({ data: 'B' })).prepend(nn)
+   * for (const node of ll.forward) {
+   *   console.log(node.getData())
    * }
-   * console.log( 'length =', ll.getSize() );
-   * ll.append( null )
-   * console.log( 'length =', ll.getSize() );
-   * > C
-   * > B
-   * > A
-   * > length = 3
-   * > length = 0
+   * console.log('length =', ll.length)
+   * ll.prepend(null)
+   * console.log('length =', ll.length)
+   * // C
+   * // B
+   * // A
+   * // length = 3
+   * // length = 0
    */
   prepend (data) {
     this.setHead(data)
@@ -152,10 +155,19 @@ class LinkedList {
   }
 
   /**
-   * Prepend all the values from left to right of the iterator passed in.
-   * @param {Iterable} values - Iterable values to prepend to the tail, can be either data or a Node
+   * Prepend all the values from left to right of the iterable passed in.
+   * @param {Iterable} values - Iterable values to prepend to the head; can be either data or a Node.
    * @return {LinkedList} A reference to this object allowing chaining.
    * @example
+   * const { LinkedList, Node } = require('@psenger/linked-list')
+   * const ll = new LinkedList()
+   * ll.prependAll(['A', new Node({ data: 'B' }), 'C'])
+   * for (const node of ll.forward) {
+   *   console.log(node.getData())
+   * }
+   * // C
+   * // B
+   * // A
    */
   prependAll (values) {
     for (const value of values || []) {
@@ -165,25 +177,26 @@ class LinkedList {
   }
 
   /**
-   * Append a new Node or Data to the tail. Warning, passing null will clear the Linked List.
-   * @param {Object|Node|null|undefined} data - passing either a Node or data, null will reset the Linked List.
+   * Append a new Node or data to the tail. Warning: passing null will clear the Linked List.
+   * @param {*|Node|null|undefined} data - Passing either a Node or data; null will reset the Linked List.
    * @return {LinkedList} A reference to this object allowing chaining.
    * @example
-   * const ll = new LinkedList();
-   * const nn = new Node();
+   * const { LinkedList, Node } = require('@psenger/linked-list')
+   * const ll = new LinkedList()
+   * const nn = new Node()
    * nn.setData('C')
-   * ll.append('A').append(new Node({data:'B'})).append(nn)
-   * for ( let node of ll.forward ) {
-   *    console.log(node.getData());
+   * ll.append('A').append(new Node({ data: 'B' })).append(nn)
+   * for (const node of ll.forward) {
+   *   console.log(node.getData())
    * }
-   * console.log( 'length =', ll.getSize() );
-   * ll.append( null )
-   * console.log( 'length =', ll.getSize() );
-   * > A
-   * > B
-   * > C
-   * > length = 3
-   * > length = 0
+   * console.log('length =', ll.length)
+   * ll.append(null)
+   * console.log('length =', ll.length)
+   * // A
+   * // B
+   * // C
+   * // length = 3
+   * // length = 0
    */
   append (data) {
     this.setTail(data)
@@ -191,27 +204,23 @@ class LinkedList {
   }
 
   /**
-   * Append all the values from left to right of the iterator passed in.
-   * @param {Iterable} values - Iterable values to append to the beginning, can be either data or a Node
+   * Append all the values from left to right of the iterable passed in.
+   * @param {Iterable} values - Iterable values to append to the tail; can be either data or a Node.
    * @return {LinkedList} A reference to this object allowing chaining.
    * @example
-   * const ll = new LinkedList();
-   * const nn = new Node();
+   * const { LinkedList, Node } = require('@psenger/linked-list')
+   * const ll = new LinkedList()
+   * const nn = new Node()
    * nn.setData('C')
    * ll
-   * .appendAll([
-   *   'A',
-   *   new Node({data: 'B'})
-   * ])
-   * .appendAll([
-   *   nn
-   * ])
-   * for (let node of ll.forward) {
-   *   console.log(' > ', node.getData());
+   *   .appendAll(['A', new Node({ data: 'B' })])
+   *   .appendAll([nn])
+   * for (const node of ll.forward) {
+   *   console.log(node.getData())
    * }
-   * > A
-   * > B
-   * > C
+   * // A
+   * // B
+   * // C
    */
   appendAll (values) {
     for (const value of values || []) {
@@ -221,23 +230,24 @@ class LinkedList {
   }
 
   /**
-   * A Forward iterator through the Linked List
-   * @return {{next(): ({done: boolean}), current: (null|null|*)}|{done: boolean, value: null}|{[Symbol.iterator](*): {next(): ({done: boolean}), current: null|null|*}}|{done: boolean}}
+   * A forward iterable through the Linked List from head to tail.
+   * @return {Iterable<Node>} Forward iterable yielding each Node.
    * @example
-   * let ll = new LinkedList();
-   * ll.appendAll(['A','B','E','F'])
-   * for ( let node of ll.reverse ) {
-   *    console.log(node.getData());
+   * const { LinkedList } = require('@psenger/linked-list')
+   * const ll = new LinkedList()
+   * ll.appendAll(['A', 'B', 'E', 'F'])
+   * for (const node of ll.forward) {
+   *   console.log(node.getData())
    * }
-   * > F
-   * > E
-   * > B
-   * > A
-   * ll.clear();
-   * ll.appendAll([1,2,3,4])
-   * const y = Array.from( ll.forward, node => node.getData() ).filter( v => v % 2 === 0 )
-   * console.log(y);
-   * > [ 2, 4 ]
+   * // A
+   * // B
+   * // E
+   * // F
+   * ll.clear()
+   * ll.appendAll([1, 2, 3, 4])
+   * const y = Array.from(ll.forward, node => node.getData()).filter(v => v % 2 === 0)
+   * console.log(y)
+   * // [ 2, 4 ]
    */
   get forward () {
     const self = this
@@ -260,23 +270,24 @@ class LinkedList {
   }
 
   /**
-   * A Reverse iterator through the Linked List
-   * @return {{next(): ({done: boolean}), current: (null|null|*)}|{done: boolean, value: null}|{[Symbol.iterator](*): {next(): ({done: boolean}), current: null|null|*}}|{done: boolean}}
+   * A reverse iterable through the Linked List from tail to head.
+   * @return {Iterable<Node>} Reverse iterable yielding each Node.
    * @example
-   * const ll = new LinkedList();
-   * ll.appendAll(['A','B','E','F'])
-   * for ( let node of ll.reverse ) {
-   *    console.log(node.getData());
+   * const { LinkedList } = require('@psenger/linked-list')
+   * const ll = new LinkedList()
+   * ll.appendAll(['A', 'B', 'E', 'F'])
+   * for (const node of ll.reverse) {
+   *   console.log(node.getData())
    * }
-   * > F
-   * > E
-   * > B
-   * > A
-   * ll.clear();
-   * ll.appendAll([1,2,3,4])
-   * const y = Array.from( ll.reverse, node => node.getData() ).filter( v => v % 2 === 0 )
-   * console.log(y);
-   * > [ 4, 2 ]
+   * // F
+   * // E
+   * // B
+   * // A
+   * ll.clear()
+   * ll.appendAll([1, 2, 3, 4])
+   * const y = Array.from(ll.reverse, node => node.getData()).filter(v => v % 2 === 0)
+   * console.log(y)
+   * // [ 4, 2 ]
    */
   get reverse () {
     const self = this

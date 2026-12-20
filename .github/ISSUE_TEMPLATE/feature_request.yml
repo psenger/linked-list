@@ -1,0 +1,47 @@
+name: Feature Request
+description: Suggest a new feature or enhancement for @psenger/linked-list
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an improvement! Please share the details below so we can discuss the use case and design.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Motivation
+      description: Is your feature request related to a problem or limitation? Describe what you are trying to accomplish.
+      placeholder: I'm trying to...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the API, behavior, or solution you would like to see.
+      placeholder: |
+        ```javascript
+        const { LinkedList } = require('@psenger/linked-list')
+        // Proposed usage...
+        ```
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Have you considered any alternative approaches or workarounds?
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional Context
+      description: Add any other context, references, or links here.
+    validations:
+      required: false
