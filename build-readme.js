@@ -1,12 +1,17 @@
-const {join} = require('path');
-const {generateMarkDownFile} = require('@psenger/markdown-fences');
+const { join } = require('path')
+const { generateMarkDownFile } = require('@psenger/markdown-fences')
 
-// eslint-disable-next-line no-unexpected-multiline
-(async () => {
+;(async () => {
   await generateMarkDownFile(
-    join( __dirname, '.README.md'),
-    join( __dirname, 'README.md'),
-    join( __dirname ),
-    [join(__dirname, 'src', 'com', 'cngr', 'linkedlist', 'index.js' )]
-  );
+    join(__dirname, '.README.md'),
+    join(__dirname, 'README.md'),
+    join(__dirname),
+    [
+      join(__dirname, 'src', 'com', 'cngr', 'linkedlist', 'LinkedList.js'),
+      join(__dirname, 'src', 'com', 'cngr', 'linkedlist', 'Node.js')
+    ],
+    {
+      'heading-depth': 3
+    }
+  )
 })()

@@ -1,10 +1,14 @@
 .DS_Store
 .git
+.github
 .npmrc
 .nvmrc
 .eslintrc.js
 .editorconfig
+eslint.config.mjs
 jest.config.js
 rollup.config.js
+build-readme.js
 src
+coverage
 .idea
