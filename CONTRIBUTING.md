@@ -10,8 +10,7 @@ package version.
 - Read [README.md](./README.md) for library usage and API documentation.
 - Check [CHANGELOG.md](./CHANGELOG.md) for release history and conventions.
 - This repository does not currently have `CODE_OF_CONDUCT.md`, `SECURITY.md`,
-  `.github/CODEOWNERS`, or `AGENTS.md`. Until those files are added, follow
-  the rules in this guide.
+  or `AGENTS.md`. Until those files are added, follow the rules in this guide.
 - By contributing, you agree that your contributions are licensed under the
   [MIT License](./LICENSE).
 
@@ -34,8 +33,8 @@ privately to the maintainer listed in [package.json](./package.json)
 
 ## Feature and bug workflow
 
-This repository uses a maintainer-led workflow without a formal
-`.github/CODEOWNERS` file yet.
+This repository uses a maintainer-led workflow governed by
+[.github/CODEOWNERS](./.github/CODEOWNERS).
 
 - **New feature:** open a feature request issue → align on scope with the
   maintainer (`@psenger`) → cut a branch off `dev` → implement with unit tests
@@ -86,16 +85,18 @@ or `docs/` (for example, `feat/20-ci-and-dependabot`).
 Live GitHub repository settings (`psenger/linked-list`):
 
 - **Allowed merge methods:** `merge`, `squash`, and `rebase`.
-- **Delete branch on merge:** `false` (delete merged feature branches manually
-  if desired).
+- **Delete branch on merge:** `true` (GitHub automatically deletes merged PR
+  head branches unless protected by a ruleset).
 - **Protection on `main`:** enforced via active GitHub Ruleset `main`
   (ID `11183744`), targeting `~DEFAULT_BRANCH`. It blocks branch deletion and
   non-fast-forward pushes, requires a pull request with `1` approving review,
   dismisses stale reviews on push, requires extra approval for unattributed
   changes, and allows repository admins to bypass. `require_code_owner_review`
   is `false`.
-- **Protection on `dev`:** none configured (neither ruleset nor legacy branch
-  protection).
+- **Protection on `dev`:** enforced via active GitHub Ruleset `dev`
+  (ID `30956637`), targeting `refs/heads/dev`. It blocks branch deletion
+  (preventing `deleteBranchOnMerge` from deleting `dev` after release PRs to
+  `main`) and non-fast-forward pushes, with repository admin bypass.
 - **Required status checks:** none configured on `main` or `dev` yet.
 
 ### Commit conventions
