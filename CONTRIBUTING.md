@@ -10,8 +10,7 @@ package version.
 - Read [README.md](./README.md) for library usage and API documentation.
 - Check [CHANGELOG.md](./CHANGELOG.md) for release history and conventions.
 - This repository does not currently have `CODE_OF_CONDUCT.md`, `SECURITY.md`,
-  `.github/CODEOWNERS`, or `AGENTS.md`. Until those files are added, follow
-  the rules in this guide.
+  or `AGENTS.md`. Until those files are added, follow the rules in this guide.
 - By contributing, you agree that your contributions are licensed under the
   [MIT License](./LICENSE).
 
@@ -34,8 +33,8 @@ privately to the maintainer listed in [package.json](./package.json)
 
 ## Feature and bug workflow
 
-This repository uses a maintainer-led workflow without a formal
-`.github/CODEOWNERS` file yet.
+This repository uses a maintainer-led workflow governed by
+[.github/CODEOWNERS](./.github/CODEOWNERS).
 
 - **New feature:** open a feature request issue → align on scope with the
   maintainer (`@psenger`) → cut a branch off `dev` → implement with unit tests
