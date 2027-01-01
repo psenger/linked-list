@@ -37,48 +37,47 @@ This repository uses a maintainer-led workflow governed by
 [.github/CODEOWNERS](./.github/CODEOWNERS).
 
 - **New feature:** open a feature request issue → align on scope with the
-  maintainer (`@psenger`) → cut a branch off `dev` → implement with unit tests
-  and JSDoc/doc updates → run local checks → open a PR targeting `dev` →
+  maintainer (`@psenger`) → cut a branch off `main` → implement with unit tests
+  and JSDoc/doc updates → run local checks → open a PR targeting `main` →
   review and merge.
 - **Bug fix:** open a bug report issue → add a failing reproduction test in
   [src/com/cngr/linkedlist/index.spec.js](./src/com/cngr/linkedlist/index.spec.js)
-  when applicable → cut a branch off `dev` → fix and verify → open a PR
-  targeting `dev` → review and merge.
+  when applicable → cut a branch off `main` → fix and verify → open a PR
+  targeting `main` → review and merge.
 - **Dependency updates:** [Dependabot](./.github/dependabot.yml) opens weekly
-  PRs for `npm` and `github-actions` targeting `dev` and assigns `@psenger`.
+  PRs for `npm` and `github-actions` targeting `main` and assigns `@psenger`.
   Every PR triggers the [CI workflow](./.github/workflows/ci.yml).
 
 ```mermaid
 flowchart LR
   Issue["Open issue (Bug/Feature)"] --> Triage["Align scope with @psenger"]
-  Triage --> Branch["Cut branch off dev"]
+  Triage --> Branch["Cut branch off main"]
   Branch --> Impl["Implement + unit tests + docs"]
-  Impl --> PR["Open PR targeting dev"]
+  Impl --> PR["Open PR targeting main"]
   PR --> CI["CI: lint, test, build"]
-  CI --> Merge["Review & merge to dev"]
-  Merge --> Release["Release PR/merge dev -> main + npm version"]
+  CI --> Merge["Review & merge to main"]
+  Merge --> Release["Tag & release from main (npm version)"]
 ```
 
 ## Branching strategy, cutting branches, and commit conventions
 
-- **Branching model:** simplified two-branch **GitFlow** (`dev` integration
-  branch + `main` release branch).
-- **Default branch (GitHub):** `main` (production releases and tags `v*.*.*`).
-- **Integration branch:** `dev` (all feature, fix, and Dependabot PRs target
-  `dev`).
+- **Branching model:** **GitHub Flow** (single long-lived `main` branch with
+  short-lived feature/fix/chore branches).
+- **Default branch (GitHub):** `main` (all PRs, production releases, and tags
+  `v*.*.*`).
 
 ### How to cut a branch
 
-Always sync `dev` and branch off it:
+Always sync `main` and branch off it:
 
 ```bash
-git checkout dev
-git pull origin dev
+git checkout main
+git pull origin main
 git checkout -b feat/<issue-number>-short-description
 ```
 
 Use descriptive prefixes matching the change type: `feat/`, `fix/`, `chore/`,
-or `docs/` (for example, `feat/20-ci-and-dependabot`).
+or `docs/` (for example, `chore/32-main-only-strategy`).
 
 ### Merge strategy and GitHub ruleset parity
 
@@ -86,18 +85,16 @@ Live GitHub repository settings (`psenger/linked-list`):
 
 - **Allowed merge methods:** `merge`, `squash`, and `rebase`.
 - **Delete branch on merge:** `true` (GitHub automatically deletes merged PR
-  head branches unless protected by a ruleset).
+  head branches).
 - **Protection on `main`:** enforced via active GitHub Ruleset `main`
   (ID `11183744`), targeting `~DEFAULT_BRANCH`. It blocks branch deletion and
   non-fast-forward pushes, requires a pull request with `1` approving review,
   dismisses stale reviews on push, requires extra approval for unattributed
   changes, and allows repository admins to bypass. `require_code_owner_review`
   is `false`.
-- **Protection on `dev`:** enforced via active GitHub Ruleset `dev`
-  (ID `30956637`), targeting `refs/heads/dev`. It blocks branch deletion
-  (preventing `deleteBranchOnMerge` from deleting `dev` after release PRs to
-  `main`) and non-fast-forward pushes, with repository admin bypass.
-- **Required status checks:** none configured on `main` or `dev` yet.
+- **Required status checks:** none configured on `main` yet.
+- **Legacy ruleset note:** Ruleset `dev` (ID `30956637`) is obsolete after
+  removing the `dev` branch and should be deleted in GitHub repository settings.
 
 ### Commit conventions
 
@@ -130,8 +127,8 @@ npm run build
 
 1. Confirm all changes are strictly scoped to the linked issue.
 2. Ensure `npm run test:lint`, `npm test`, and `npm run build` succeed locally.
-3. Push your branch and open a pull request targeting `dev`.
-4. Link the issue in the PR description (for example, `Closes #20`).
+3. Push your branch and open a pull request targeting `main`.
+4. Link the issue in the PR description (for example, `Closes #32`).
 
 ## Agentic SDLC
 
@@ -140,11 +137,10 @@ There are currently no repository-specific agent instruction files (`AGENTS.md`,
 repo must follow this `CONTRIBUTING.md`:
 
 - **Autonomous actions:** inspect code/config, run local lint/test/build
-  commands, create feature branches off `dev`, make surgical edits scoped to
-  the linked issue, and draft PRs targeting `dev`.
-- **Human-gated actions:** approving/merging PRs (especially to `main`),
-  changing GitHub rulesets or repository settings, publishing to npm, and
-  deleting remote branches or tags.
+  commands, create feature branches off `main`, make surgical edits scoped to
+  the linked issue, and draft PRs targeting `main`.
+- **Human-gated actions:** approving/merging PRs, changing GitHub rulesets or
+  repository settings, publishing to npm, and deleting remote branches or tags.
 - **Verification before handoff:** run `npm run test:lint`, `npm test`, and
   `npm run build`, and report exact command results.
 
@@ -204,7 +200,7 @@ and **ESLint (`neostandard` / StandardJS)** for style enforcement. See
 ### CI gates
 
 GitHub Actions ([.github/workflows/ci.yml](./.github/workflows/ci.yml)) runs on
-every `push` and `pull_request` targeting `dev` or `main` using Node.js from
+every `push` and `pull_request` targeting `main` using Node.js from
 [.nvmrc](./.nvmrc):
 
 1. `npm ci`
@@ -223,7 +219,7 @@ Do not alter lint/format configs unless part of an approved change.
 - [ ] Documentation and generated `README.md` (if JSDoc or template files
       changed) are updated and maintained.
 - [ ] Changes are surgical and strictly scoped to the linked issue.
-- [ ] PR targets `dev` and links the issue (e.g., `Closes #<n>`).
+- [ ] PR targets `main` and links the issue (e.g., `Closes #<n>`).
 
 ## Deployment, artifact storage, and distribution
 
@@ -231,13 +227,11 @@ Do not alter lint/format configs unless part of an approved change.
   [package.json](./package.json)), shipping the `dist/` directory to the npm
   registry.
 - **Automated CD pipeline:** none exists yet. Releases are executed manually by
-  the maintainer from `main` after merging `dev` into `main`.
+  the maintainer from `main`.
 - **Versioning scripts** in [package.json](./package.json):
   - `preversion`: runs `npm run test:lint && npm test`.
   - `version`: runs `npm run build`, stages `dist` and `README.md`, runs
     `auto-changelog -p`, and stages `CHANGELOG.md`.
   - `postversion`: runs `git push && git push --tags`.
-- **Post-release sync:** merge `main` back into `dev` so the integration branch
-  stays up to date with the release commit and tag (matching `v1.1.0` history).
 - **Distribution:** consumers install the published package from npm
   (`npm install @psenger/linked-list`).

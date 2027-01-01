@@ -590,7 +590,6 @@ Contributions are welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) befo
 
 These are notes for releasing and publishing to npm. If you manage multiple npm identities with `npmrc` (`npm i -g npmrc`), switch to the `public` profile (`npmrc public`) before publishing.
 
-* Create and merge a pull request from `dev` to `main`
 * Check out `main` and pull the latest changes
 * Bump the version, build `dist/`, update `CHANGELOG.md`, and push the tag:
   ```bash
@@ -601,7 +600,6 @@ These are notes for releasing and publishing to npm. If you manage multiple npm 
   ```bash
   npm publish --access public
   ```
-* Switch back to `dev`, merge `main` into `dev`, and push `dev` to `origin`
 
 ## License
 
