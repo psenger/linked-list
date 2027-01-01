@@ -93,8 +93,6 @@ Live GitHub repository settings (`psenger/linked-list`):
   changes, and allows repository admins to bypass. `require_code_owner_review`
   is `false`.
 - **Required status checks:** none configured on `main` yet.
-- **Legacy ruleset note:** Ruleset `dev` (ID `30956637`) is obsolete after
-  removing the `dev` branch and should be deleted in GitHub repository settings.
 
 ### Commit conventions
 
